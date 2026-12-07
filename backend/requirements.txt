@@ -10,3 +10,4 @@ email-validator==2.2.0
 opencv-python-headless==4.10.0.84
 numpy>=2.3.2
 reportlab==4.2.5
+Pillow>=11,<13
