@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: fruitiq-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt && pip install -r backend/requirements-model.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MODEL_PATH
+        value: ../ai_model/models/fruit_freshness_mobilenetv2.pth
